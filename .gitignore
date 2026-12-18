@@ -1,0 +1,11 @@
+# Release archives are large binary artifacts. Publish them on GitHub/GitLab Releases, not in git history.
+/OpenMissMinutes-Release-*.zip
+/dist/
+
+# Local logs and scratch folders
+*.log
+*.tmp
+.work/
+.verify_out/
+__pycache__/
+*.pyc

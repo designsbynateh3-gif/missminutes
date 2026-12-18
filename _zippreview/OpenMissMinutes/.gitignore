@@ -1,0 +1,37 @@
+# Build output
+bin/
+obj/
+build_out/
+*.pdb
+*.user
+.vs/
+.idea/
+
+# Local logs and scratch folders (never commit)
+*.log
+*.tmp
+.work/
+.verify_out/
+voice/
+
+# Generated voice files
+*.wav
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# OS junk
+Thumbs.db
+desktop.ini
+
+# Secrets - never commit keys, tokens or local config
+.env
+.env.local
+*keys*.json
+*gateways*.json
+*.bak*
+settings.json
+personality.json
+pet_command.txt

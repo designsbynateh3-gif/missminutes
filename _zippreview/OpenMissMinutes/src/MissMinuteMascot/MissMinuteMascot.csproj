@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>MissMinuteMascot</AssemblyName>
+    <RootNamespace>MissMinuteMascot</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Folder of the OpenClaw desktop tray install.
+         Pass -p:OpenClawTrayDir="C:\path\to\OpenClawTray" or set the OPENCLAW_TRAY_DIR environment variable. -->
+    <OpenClawTrayDir Condition="'$(OpenClawTrayDir)' == ''">$(OPENCLAW_TRAY_DIR)</OpenClawTrayDir>
+  </PropertyGroup>
+  <Target Name="CheckOpenClawTray" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(OpenClawTrayDir)\Microsoft.WinUI.dll')" Text="OpenClaw tray reference DLLs not found in '$(OpenClawTrayDir)'. Pass -p:OpenClawTrayDir=&quot;C:\path\to\OpenClawTray&quot; (the folder that contains OpenClaw.Tray.WinUI.exe) or set the OPENCLAW_TRAY_DIR environment variable." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Microsoft.WinUI">
+      <HintPath>$(OpenClawTrayDir)\Microsoft.WinUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET">
+      <HintPath>$(OpenClawTrayDir)\Microsoft.Windows.SDK.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>$(OpenClawTrayDir)\WinRT.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
